@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIME CHECKER</title>
+    <style>
+        body{
+            display: flex;
+            background-color: pink;
+            justify-content: center;
+            align-items: center;
+        }
+        input{
+            background-color: rgb(251, 251, 102);
+            border:1px solid rgb(120, 120, 13);
+            height:35px;
+            padding:5px;
+        }
+        .welcome{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .input{
+            display:flex;
+            flex-direction: column;
+            justify-content: center;
+            gap:15px;
+            width:200px;
+        }
+        .whole{
+            padding:15px;
+            margin:40px;
+            box-shadow: 9px 9px 9px rgb(55, 106, 54);
+            border:solid;
+            border-color:green;
+            border-width: 1px;
+            border-radius: 17px;
+            background-color:rgb(130, 227, 130);
+            display:flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, Helvetica, sans-serif;
+            max-width: 3000px;
+        }
+        button{
+            background-color: rgb(46, 215, 46);
+            border:solid;
+            border-color: rgb(6, 63, 6);
+            border-width: 1px;
+            border-radius: 6px;
+            padding: 10px;
+
+        }
+        p{
+            width:100px;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="whole">
+        <div class="welcome">
+        <h1>WELCOME</h1>
+        <h3>Check weather your number is prime or not</h3>
+    </div>
+    <div class="input">
+        <input class="num" type="text" placeholder="Enter a number">
+        <button class="submit">Submit</button>
+        
+    </div>
+    <p class="output">00</p>
+    </div>
+    <script>
+        const submit = document.querySelector('.submit');
+        const output = document.querySelector('.output');
+        submit.addEventListener('click',function(){
+            let result = prime();
+            output.innerHTML = result;
+
+        })
+        function prime(){
+            let num = document.querySelector('.num').value;
+            num = Number(num);
+            let count = 0;
+            let text = "";
+            console.log(num);
+            if(num === 1 || num === 0){
+                text = "Not prime";
+                console.log("not prime");
+            }else if(num === 2){
+                text = "Prime";
+                console.log("prime");
+            }
+            else{
+                for(let i = 2;i<=num/2;i++){
+                    if(num%i===0){
+                        count++;
+                    }
+                }
+                if(count === 0){
+                text = "Prime";
+                console.log("prime");
+                }else{
+                    text = "Not prime";
+                    console.log("not prime");
+                }
+            }
+            
+            return text;
+            
+        }
+    </script>
+</body>
+</html>
